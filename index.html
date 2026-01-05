@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture Task Manager</title>
+
+  <style>
+    :root {
+      --primary-red: #b11226;
+      --light-red: #fdecee;
+      --dark: #1f1f1f;
+      --gray: #6b6b6b;
+      --light-gray: #f6f6f6;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--light-gray);
+      color: var(--dark);
+    }
+
+    /* App Layout */
+    .app {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--white);
+      padding: 24px;
+      border-right: 1px solid #e5e5e5;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary-red);
+      margin-bottom: 32px;
+      letter-spacing: 1px;
+    }
+
+    .nav h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin: 24px 0 10px;
+    }
+
+    .nav a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--dark);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: var(--light-red);
+      color: var(--primary-red);
+      font-weight: 600;
+    }
+
+    /* Main */
+    .main {
+      padding: 32px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .btn {
+      background: var(--primary-red);
+      color: var(--white);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Board */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .column {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    .column h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 12px;
+      letter-spacing: 0.6px;
+    }
+
+    .task {
+      background: var(--light-gray);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border-left: 4px solid var(--primary-red);
+    }
+
+    .task h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .task p {
+      font-size: 12px;
+      color: var(--gray);
+      margin: 0;
+    }
+
+    .task-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--gray);
+    }
+
+    .tag {
+      background: var(--primary-red);
+      color: var(--white);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .board {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">ARCH STUDIO</div>
+
+      <nav class="nav">
+        <h4>Workspace</h4>
+        <a class="active" href="#">Projects</a>
+        <a href="#">Tasks</a>
+        <a href="#">Calendar</a>
+        <a href="#">Reports</a>
+
+        <h4>Admin</h4>
+        <a href="#">Team</a>
+        <a href="#">Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="header">
+        <h1>Urban Housing Project</h1>
+        <button class="btn">+ New Task</button>
+      </div>
+
+      <section class="board">
+
+        <div class="column">
+          <h3>To Do</h3>
+          <div class="task">
+            <h4>Site Analysis</h4>
+            <p>Zoning, access & by-laws review</p>
+            <div class="task-footer">
+              <span class="tag">Planning</span>
+              <span>Due 12 Jan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="column">
+          <h3>In Progress</h3>
+          <div class="task">
+            <h4>Concept Design</h4>
+            <p>Massing & spatial layout</p>
+            <div class="task-footer">
+              <span class="tag">Design</span>
+              <span>Due 18 Jan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="column">
+          <h3>Review</h3>
+          <div class="task">
+            <h4>Client Presentation</h4>
+            <p>Deck & visual narrative</p>
+            <div class="task-footer">
+              <span class="tag">Client</span>
+              <span>Due 22 Jan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="column">
+          <h3>Completed</h3>
+          <div class="task">
+            <h4>Survey Drawings</h4>
+            <p>Base CAD completed</p>
+            <div class="task-footer">
+              <span class="tag">Done</span>
+              <span>✔</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>
